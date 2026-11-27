@@ -1,9 +1,7 @@
 using System.Collections;
 using UnityEngine;
 
-/// <summary>
-/// Va en cada objeto que quieras poder arrastrar. Requiere un Collider.
-/// </summary>
+
 [RequireComponent(typeof(Collider))]
 public class Draggable : MonoBehaviour
 {
@@ -46,6 +44,17 @@ public class Draggable : MonoBehaviour
     }
 
     public void SetMovable(bool value) => canBeMoved = value;
+
+    /// <summary>Caja que envuelve todo el objeto (incluye sus hijos), en coordenadas del mundo.</summary>
+    public Bounds GetBounds()
+    {
+        if (renderers == null || renderers.Length == 0)
+            return new Bounds(transform.position, Vector3.one * 0.1f);
+
+        Bounds b = renderers[0].bounds;
+        for (int i = 1; i < renderers.Length; i++) b.Encapsulate(renderers[i].bounds);
+        return b;
+    }
 
     /// <summary>Resalta este objeto. Usa MaterialPropertyBlock (no crea copias de materiales).</summary>
     public void SetHighlight(bool on)
@@ -90,6 +99,9 @@ public class Draggable : MonoBehaviour
 
         if (zone.SnapToPoint)
             moveRoutine = StartCoroutine(MoveTo(zone.SnapPosition, zone.SnapRotation(transform.rotation), true));
+        else if (zone.MoveToTopOnPlace && rb != null)
+            // Sube al centro de la parte alta de la zona y cae desde ahí por gravedad
+            moveRoutine = StartCoroutine(MoveTo(zone.GetDropPosition(this), transform.rotation, false));
         else
             OnDragEnd(); // se queda donde lo soltaste
     }

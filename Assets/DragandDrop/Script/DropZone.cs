@@ -15,6 +15,11 @@ public class DropZone : MonoBehaviour
     [Tooltip("Centro de la zona (si está vacío usa este transform)")]
     [SerializeField] private Transform snapPoint;
 
+    [Header("Detección")]
+    [Tooltip("Qué parte del objeto debe estar dentro de la zona para contarse (0.5 = la mitad)")]
+    [Range(0.05f, 1f)]
+    [SerializeField] private float minInsideFraction = 0.5f;
+
     [Header("Configuración")]
     [Tooltip("Solo acepta objetos con este dropTag (vacío = acepta todos)")]
     [SerializeField] private string acceptedTag = "";
@@ -22,8 +27,14 @@ public class DropZone : MonoBehaviour
     [SerializeField] private bool lockOnSnap = true;
 
     [Header("Colocación")]
-    [Tooltip("Desactivado: el objeto se queda donde lo sueltas (y cae si tiene Rigidbody). " +
-             "Activado: todos se mueven al mismo punto exacto (se encimarán)")]
+    [Tooltip("Al colocar, el objeto sube al centro de la parte alta de la zona y cae desde ahí " +
+             "(necesita Rigidbody)")]
+    [SerializeField] private bool moveToTopOnPlace = true;
+    [Tooltip("Opcional: punto desde donde caen los objetos (si está vacío usa el centro de la parte alta de la zona)")]
+    [SerializeField] private Transform dropPoint;
+    [Tooltip("Separación extra (metros) sobre el punto de caída")]
+    [SerializeField] private float dropMargin = 0.05f;
+    [Tooltip("Activado: todos se mueven al mismo punto exacto (se encimarán). Anula la opción de arriba")]
     [SerializeField] private bool snapToPoint = false;
     [SerializeField] private bool matchRotation = true;
 
@@ -36,6 +47,7 @@ public class DropZone : MonoBehaviour
     public Vector3 SnapPosition => Center.position;
     public bool LockOnSnap => lockOnSnap;
     public bool SnapToPoint => snapToPoint;
+    public bool MoveToTopOnPlace => moveToTopOnPlace;
 
     private void OnEnable() => all.Add(this);
     private void OnDisable() => all.Remove(this);
@@ -44,6 +56,7 @@ public class DropZone : MonoBehaviour
     {
         boxSize = Vector3.Max(boxSize, Vector3.one * 0.01f);
         snapRadius = Mathf.Max(0.01f, snapRadius);
+        dropMargin = Mathf.Max(0f, dropMargin);
     }
 
     public Quaternion SnapRotation(Quaternion current) =>
@@ -54,7 +67,7 @@ public class DropZone : MonoBehaviour
 
     public void NotifyPlaced(Draggable d) => onObjectPlaced?.Invoke(d);
 
-    /// <summary>¿Está este punto del mundo dentro de la zona?</summary>
+    // Detección
     public bool Contains(Vector3 worldPos)
     {
         // Se calcula sin la escala del objeto: el tamaño es siempre en metros reales
@@ -69,22 +82,62 @@ public class DropZone : MonoBehaviour
             && Mathf.Abs(local.z) <= half.z;
     }
 
+    public float InsideFraction(Bounds b)
+    {
+        const int n = 4;
+        int inside = 0;
+        Vector3 min = b.min;
+        Vector3 size = b.size;
+
+        for (int x = 0; x < n; x++)
+            for (int y = 0; y < n; y++)
+                for (int z = 0; z < n; z++)
+                {
+                    Vector3 p = new Vector3(
+                        min.x + size.x * (x + 0.5f) / n,
+                        min.y + size.y * (y + 0.5f) / n,
+                        min.z + size.z * (z + 0.5f) / n);
+                    if (Contains(p)) inside++;
+                }
+
+        return inside / (float)(n * n * n);
+    }
+
     public static DropZone FindClosest(Vector3 position, Draggable d)
     {
+        Bounds b = d.GetBounds();
+        b.center += position - d.transform.position; // bounds del objeto en la posición indicada
+
         DropZone best = null;
-        float bestDist = float.MaxValue;
+        float bestFraction = 0f;
 
         foreach (var z in all)
         {
-            if (!z.CanAccept(d) || !z.Contains(position)) continue;
-            float dist = Vector3.Distance(position, z.SnapPosition);
-            if (dist < bestDist)
+            if (!z.CanAccept(d)) continue;
+            float f = z.InsideFraction(b);
+            if (f >= z.minInsideFraction && f > bestFraction)
             {
-                bestDist = dist;
+                bestFraction = f;
                 best = z;
             }
         }
         return best;
+    }
+
+    // Posición de caída
+    private Vector3 DropAnchor()
+    {
+        if (dropPoint != null) return dropPoint.position;
+        float halfHeight = shape == ZoneShape.Box ? boxSize.y * 0.5f : snapRadius;
+        return Center.position + Vector3.up * halfHeight; // centro de la parte alta
+    }
+
+    public Vector3 GetDropPosition(Draggable d)
+    {
+        Bounds b = d.GetBounds();
+        Vector3 pivotOffset = d.transform.position - b.center;
+        Vector3 center = DropAnchor() + Vector3.up * (b.extents.y + dropMargin);
+        return center + pivotOffset;
     }
 
     private void OnDrawGizmos()
@@ -105,5 +158,12 @@ public class DropZone : MonoBehaviour
         }
 
         Gizmos.matrix = Matrix4x4.identity;
+
+        // Punto desde donde caen los objetos
+        if (moveToTopOnPlace)
+        {
+            Gizmos.color = new Color(1f, 0.9f, 0f, 0.9f);
+            Gizmos.DrawSphere(DropAnchor(), 0.06f);
+        }
     }
 }

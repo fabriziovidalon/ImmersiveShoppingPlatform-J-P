@@ -6,6 +6,8 @@ using UnityEngine.InputSystem;
 [RequireComponent(typeof(AudioSource))]
 public class DragAudio : MonoBehaviour
 {
+    private static DragAudio instance;
+
     [Header("Referencias")]
     [SerializeField] private Camera cam;
     [Tooltip("Pon el mismo valor que en DragManager")]
@@ -18,30 +20,48 @@ public class DragAudio : MonoBehaviour
     [Tooltip("Se reproduce al soltar el objeto lejos de una zona válida")]
     [SerializeField] private AudioClip wrongDropClip;
     [SerializeField, Range(0f, 1f)] private float volume = 1f;
+    [Tooltip("Tiempo mínimo (segundos) entre dos reproducciones del mismo sonido")]
+    [SerializeField] private float minInterval = 0.1f;
 
     private AudioSource source;
     private Draggable held;
     private Vector3 lastPosition;
+    private float lastGrabTime = -10f;
+    private float lastWrongTime = -10f;
 
     private void Awake()
     {
+        if (instance != null && instance != this)
+        {
+            Debug.LogWarning("DragAudio duplicado en '" + name + "': se desactiva. " +
+                             "Debe existir una sola copia, en la cámara.", this);
+            enabled = false;
+            return;
+        }
+        instance = this;
+
         if (cam == null) cam = Camera.main;
         source = GetComponent<AudioSource>();
         source.playOnAwake = false;
         source.spatialBlend = 0f; // sonido 2D
     }
 
+    private void OnDestroy()
+    {
+        if (instance == this) instance = null;
+    }
+
     private void Update()
     {
         if (held == null)
         {
-            if (PressedThisFrame()) TryGrab();
+            if (PressedThisFrame() && Cursor.lockState == CursorLockMode.Locked) TryGrab();
         }
         else if (ReleasedThisFrame())
         {
             // Si al soltar no había ninguna zona válida cerca, es un lugar incorrecto
             if (DropZone.FindClosest(lastPosition, held) == null)
-                Play(wrongDropClip);
+                Play(wrongDropClip, ref lastWrongTime);
             held = null;
         }
         else
@@ -60,12 +80,14 @@ public class DragAudio : MonoBehaviour
 
         held = d;
         lastPosition = d.transform.position;
-        Play(grabClip);
+        Play(grabClip, ref lastGrabTime);
     }
 
-    private void Play(AudioClip clip)
+    private void Play(AudioClip clip, ref float lastTime)
     {
-        if (clip != null) source.PlayOneShot(clip, volume);
+        if (clip == null || Time.unscaledTime - lastTime < minInterval) return;
+        lastTime = Time.unscaledTime;
+        source.PlayOneShot(clip, volume);
     }
 
     private bool PressedThisFrame()
