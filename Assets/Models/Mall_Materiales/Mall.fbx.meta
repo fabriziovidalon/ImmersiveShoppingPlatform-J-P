@@ -77,6 +77,16 @@ ModelImporter:
   - first:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
+      name: pachira_aquatica_01_bark
+    second: {fileID: -6922793697723135513, guid: 757b12c74c9a68648a2d18f8f02cc6c2, type: 3}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: pachira_aquatica_01_leaves
+    second: {fileID: 2100000, guid: 689b4252ce8e57d4d829c2b85ea24fec, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
       name: wooden_bookshelf_worn
     second: {fileID: 127033063173051084, guid: 84194b7dc2ea6b041b9d7f0b22c0df6c, type: 3}
   materials:
