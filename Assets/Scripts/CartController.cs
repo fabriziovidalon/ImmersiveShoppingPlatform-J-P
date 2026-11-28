@@ -42,9 +42,7 @@ public class CartController : MonoBehaviour
     private readonly RaycastHit[] hits = new RaycastHit[16];
 
     private bool attached;
-    private Vector3 localOffset;
-    private Quaternion attachRotation;
-    private float attachPlayerYaw;
+    private float backLength;   // distancia horizontal del centro del carrito al manubrio
     private Vector3 velocity;
 
     private void Awake()
@@ -97,16 +95,26 @@ public class CartController : MonoBehaviour
 
         if (attached)
         {
-            // Posición que debe tener el carrito respecto al jugador
-            Vector3 desired = player.TransformPoint(localOffset);
+            Vector3 fwd = player.forward;
+            fwd.y = 0f;
+            fwd.Normalize();
+
+            // Giro: el manubrio apunta hacia el jugador (solo sobre el eje vertical,
+            // conservando la inclinación original del modelo)
+            Vector3 back = handle.position - rb.position;
+            back.y = 0f;
+            if (back.sqrMagnitude > 0.0001f)
+            {
+                float diff = Vector3.SignedAngle(back, -fwd, Vector3.up);
+                Quaternion targetRot = Quaternion.AngleAxis(diff, Vector3.up) * rb.rotation;
+                rb.MoveRotation(Quaternion.Slerp(rb.rotation, targetRot, turnSpeed * Time.fixedDeltaTime));
+            }
+
+            // Posición: el manubrio queda a 'gripDistance' delante del jugador (se ignora la altura)
+            Vector3 desired = player.position + fwd * (backLength + gripDistance);
             Vector3 delta = desired - rb.position;
             delta.y = 0f;
             targetVelocity = Vector3.ClampMagnitude(delta * followGain, maxSpeed);
-
-            // Gira solo sobre el eje vertical, conservando la inclinación original del modelo
-            float turn = Mathf.DeltaAngle(attachPlayerYaw, player.eulerAngles.y);
-            Quaternion targetRot = Quaternion.AngleAxis(turn, Vector3.up) * attachRotation;
-            rb.MoveRotation(Quaternion.Slerp(rb.rotation, targetRot, turnSpeed * Time.fixedDeltaTime));
         }
 
         velocity = Vector3.MoveTowards(velocity, targetVelocity, acceleration * Time.fixedDeltaTime);
@@ -178,10 +186,10 @@ public class CartController : MonoBehaviour
     private void Attach()
     {
         attached = true;
-        // Guarda cómo está el carrito respecto al jugador para mantenerlo así
-        localOffset = player.InverseTransformPoint(rb.position);
-        attachRotation = rb.rotation;
-        attachPlayerYaw = player.eulerAngles.y;
+        // Distancia (horizontal) del centro del carrito al manubrio
+        Vector3 back = handle.position - rb.position;
+        back.y = 0f;
+        backLength = back.magnitude;
         SetIgnorePlayerCollision(true);   // jugador y carrito no se estorban mientras empujas
     }
 
