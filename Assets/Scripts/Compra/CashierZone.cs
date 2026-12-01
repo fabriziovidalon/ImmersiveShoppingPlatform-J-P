@@ -1,4 +1,3 @@
-using TMPro;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 #if ENABLE_INPUT_SYSTEM
@@ -19,18 +18,18 @@ public class CashierZone : MonoBehaviour
     [SerializeField] private Color idleColor = new Color(1f, 0.3f, 0.3f, 1f);
     [SerializeField] private Color activeColor = new Color(0.2f, 1f, 0.3f, 1f);
 
-    [Header("Mensaje (opcional)")]
-    [SerializeField] private GameObject hintRoot;
-    [SerializeField] private TMP_Text hintText;
-    [SerializeField] private string readyMessage = "Presiona E para pagar";
-    [SerializeField] private string emptyMessage = "Tu carrito está vacío";
+    [Header("Mensajes con imagen (opcional)")]
+    [Tooltip("Imagen (o cualquier objeto) que se muestra cuando puedes pulsar E para pagar")]
+    [SerializeField] private GameObject readyHint;
+    [Tooltip("Imagen (o cualquier objeto) que se muestra cuando el carrito está vacío")]
+    [SerializeField] private GameObject emptyHint;
 
     [Header("Escena")]
     [Tooltip("Nombre exacto de la escena de la caja (debe estar en Build Profiles)")]
     [SerializeField] private string cashierScene = "Caja";
 
-    private static readonly int BaseColorId = Shader.PropertyToID("_BaseColor"); // URP / HDRP
-    private static readonly int ColorId = Shader.PropertyToID("_Color");         // Built-in
+    private static readonly int BaseColorId = Shader.PropertyToID("_BaseColor");
+    private static readonly int ColorId = Shader.PropertyToID("_Color");
 
     private MaterialPropertyBlock block;
     private int lastIndicatorState = -1;
@@ -55,8 +54,8 @@ public class CashierZone : MonoBehaviour
 
         SetIndicator(inside && hasItems);
 
-        if (hintRoot != null) hintRoot.SetActive(inside);
-        if (inside && hintText != null) hintText.text = hasItems ? readyMessage : emptyMessage;
+        if (readyHint != null) readyHint.SetActive(inside && hasItems);
+        if (emptyHint != null) emptyHint.SetActive(inside && !hasItems);
 
         if (inside && hasItems && !loading
             && Cursor.lockState == CursorLockMode.Locked && EPressedThisFrame())

@@ -1027,7 +1027,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::AudioManager
   audioSource: {fileID: 665412068}
-  musicaGeneral: {fileID: 8300000, guid: 206cdccda734e3347940e4a0cb118b44, type: 3}
+  musicaGeneral: {fileID: 8300000, guid: 1a34b3d16dafd254882fc0f3408c8576, type: 3}
 --- !u!4 &665412070
 Transform:
   m_ObjectHideFlags: 0
