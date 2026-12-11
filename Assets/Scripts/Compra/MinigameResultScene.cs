@@ -28,6 +28,5 @@ public class MinigameResultScene : MonoBehaviour
         if (returnButton != null) returnButton.onClick.AddListener(ReturnToCashier);
         if (autoReturnDelay > 0f) Invoke(nameof(ReturnToCashier), autoReturnDelay);
     }
-
-    public void ReturnToCashier() => SceneManager.LoadScene(cashierScene);
+    public void ReturnToCashier() => SceneTransition.Load(cashierScene);
 }

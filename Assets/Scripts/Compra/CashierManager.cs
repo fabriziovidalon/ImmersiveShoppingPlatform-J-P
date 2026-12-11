@@ -28,7 +28,6 @@ public class CashierManager : MonoBehaviour
 
     private void Start()
     {
-        // En esta escena la cámara es fija y se usa el mouse: cursor libre y visible
         Cursor.lockState = CursorLockMode.None;
         Cursor.visible = true;
         Time.timeScale = 1f;
@@ -43,8 +42,6 @@ public class CashierManager : MonoBehaviour
         if (ShoppingData.MinigamePlayed) ShowResult();
         else ShowOffer();
     }
-
-    // Primera visita: resumen + pagar o jugar
     private void ShowOffer()
     {
         CartLine candidate = ShoppingData.FindDiscountCandidate();
@@ -87,7 +84,7 @@ public class CashierManager : MonoBehaviour
     private void StartMinigame()
     {
         ShoppingData.OfferDiscount(ShoppingData.FindDiscountCandidate());
-        SceneManager.LoadScene(minigameScene);
+        SceneTransition.Load(minigameScene);
     }
 
     private void FinishPurchase()

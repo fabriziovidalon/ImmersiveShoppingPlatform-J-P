@@ -62,7 +62,7 @@ public class CashierZone : MonoBehaviour
         {
             loading = true;
             Time.timeScale = 1f;
-            SceneManager.LoadScene(cashierScene);
+            SceneTransition.Load(cashierScene);
         }
     }
 
