@@ -1,6 +1,5 @@
 using TMPro;
 using UnityEngine;
-using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 
 public class CashierManager : MonoBehaviour
@@ -14,7 +13,7 @@ public class CashierManager : MonoBehaviour
     [Header("Botones")]
     [SerializeField] private Button payButton;
     [SerializeField] private Button minigameButton;
-    [Tooltip("Aparece después del minijuego")]
+    [Tooltip("Aparece cuando ya no quedan descuentos por jugar")]
     [SerializeField] private Button finishButton;
 
     [Header("Final de la simulación")]
@@ -22,9 +21,7 @@ public class CashierManager : MonoBehaviour
     [SerializeField] private TMP_Text endText;
     [SerializeField] private Button quitButton;
 
-    [Header("Escenas")]
-    [Tooltip("Nombre exacto de la escena del minijuego (debe estar en Build Profiles)")]
-    [SerializeField] private string minigameScene = "Minijuego";
+    private bool loading;
 
     private void Start()
     {
@@ -39,60 +36,81 @@ public class CashierManager : MonoBehaviour
 
         endPanel.SetActive(false);
 
-        if (ShoppingData.MinigamePlayed) ShowResult();
-        else ShowOffer();
-    }
-    private void ShowOffer()
-    {
-        CartLine candidate = ShoppingData.FindDiscountCandidate();
+        // Si venimos de un minijuego, el cajero comenta primero cómo fue
+        string resultMessage = null;
+        if (ShoppingData.HasLastResult)
+        {
+            resultMessage = BuildResultMessage();
+            ShoppingData.ClearLastResult();
+        }
 
-        string msg = "¡Hola! Llevas " + ShoppingData.TotalItems + " producto(s). " +
-                     "El total es " + ShoppingData.Money(ShoppingData.Total) + ".";
-
-        if (candidate != null)
-            msg += "\n¿Quieres pagar ahora o jugar un minijuego para ganar un " +
-                   candidate.discountPercent.ToString("0.##") + "% de descuento en " + candidate.name + "?";
-        else
-            msg += "\n¿Quieres pagar?";
-
-        SetTexts(msg);
-        payButton.gameObject.SetActive(true);
-        minigameButton.gameObject.SetActive(candidate != null);
-        finishButton.gameObject.SetActive(false);
+        ShowOffer(resultMessage);
     }
 
-    // Al volver del minijuego: dice si se ganó el descuento y ofrece finalizar
-    private void ShowResult()
+    // Muestra el estado actual: ofrece el siguiente minijuego pendiente, o permite pagar / finalizar
+    private void ShowOffer(string resultMessage)
     {
-        CartLine line = ShoppingData.OfferedLine;
+        CartLine next = ShoppingData.FindNextPending();
+        string total = ShoppingData.Money(ShoppingData.Total);
         string msg;
 
-        if (ShoppingData.MinigameWon && line != null)
-            msg = "¡Felicidades! Ganaste el " + line.discountPercent.ToString("0.##") +
-                  "% de descuento en " + line.name + ".\nTu nuevo total es " +
-                  ShoppingData.Money(ShoppingData.Total) + ".";
+        if (next != null)
+        {
+            string percent = next.discountPercent.ToString("0.##");
+
+            if (resultMessage == null)
+                msg = "¡Hola! Llevas " + ShoppingData.TotalItems + " producto(s). El total es " + total + "." +
+                      "\n¿Quieres pagar ahora o jugar un minijuego para ganar un " + percent +
+                      "% de descuento en " + next.name + "?";
+            else
+                msg = resultMessage + "\nTu total es " + total + "." +
+                      "\nMira, también hay un descuento del " + percent + "% en " + next.name +
+                      ". ¿Quieres jugar otro minijuego o prefieres pagar ya?";
+
+            SetButtons(pay: true, minigame: true, finish: false);
+        }
+        else if (resultMessage != null)
+        {
+            // Ya se jugaron todos los minijuegos
+            msg = resultMessage + "\nTu total final es " + total + ".";
+            SetButtons(pay: false, minigame: false, finish: true);
+        }
         else
-            msg = "¡Qué lástima! No conseguiste el descuento.\nTu total sigue siendo " +
-                  ShoppingData.Money(ShoppingData.Total) + ".";
+        {
+            msg = "¡Hola! Llevas " + ShoppingData.TotalItems + " producto(s). El total es " + total +
+                  ".\n¿Quieres pagar?";
+            SetButtons(pay: true, minigame: false, finish: false);
+        }
 
         SetTexts(msg);
-        payButton.gameObject.SetActive(false);
-        minigameButton.gameObject.SetActive(false);
-        finishButton.gameObject.SetActive(true);
+    }
+
+    private string BuildResultMessage()
+    {
+        CartLine line = ShoppingData.LastResultLine;
+        string percent = line.discountPercent.ToString("0.##");
+
+        return ShoppingData.LastResultWon
+            ? "¡Felicidades! Ganaste el " + percent + "% de descuento en " + line.name + "."
+            : "¡Qué lástima! No conseguiste el descuento en " + line.name + ".";
     }
 
     private void StartMinigame()
     {
-        ShoppingData.OfferDiscount(ShoppingData.FindDiscountCandidate());
-        SceneTransition.Load(minigameScene);
+        if (loading) return;
+
+        CartLine next = ShoppingData.FindNextPending();
+        if (next == null) return;
+
+        loading = true;
+        ShoppingData.OfferDiscount(next);        // recuerda de qué producto es este minijuego
+        SceneTransition.Load(next.minigameScene); // el minijuego propio de ese producto
     }
 
     private void FinishPurchase()
     {
         SetTexts("¡Gracias por tu compra! Que tengas un excelente día.");
-        payButton.gameObject.SetActive(false);
-        minigameButton.gameObject.SetActive(false);
-        finishButton.gameObject.SetActive(false);
+        SetButtons(pay: false, minigame: false, finish: false);
 
         endPanel.SetActive(true);
         endText.text = "Compra finalizada\nTotal pagado: " + ShoppingData.Money(ShoppingData.Total);
@@ -105,6 +123,13 @@ public class CashierManager : MonoBehaviour
 #else
         Application.Quit();
 #endif
+    }
+
+    private void SetButtons(bool pay, bool minigame, bool finish)
+    {
+        payButton.gameObject.SetActive(pay);
+        minigameButton.gameObject.SetActive(minigame);
+        finishButton.gameObject.SetActive(finish);
     }
 
     private void SetTexts(string dialogue)

@@ -587,6 +587,7 @@ MonoBehaviour:
   productName: Monitor
   unitPrice: 348
   discountPercent: 10
+  minigameScene: WinScene
 --- !u!1 &45667777 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 919132149155446097, guid: f949dccd0a58f134496fab83bc6b8a42, type: 3}
@@ -1210,6 +1211,7 @@ MonoBehaviour:
   productName: Teclado
   unitPrice: 30
   discountPercent: 0
+  minigameScene: 
 --- !u!1001 &88664145
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -1321,13 +1323,13 @@ PrefabInstance:
       addedObject: {fileID: 521680311}
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: b0da0829f39d7b14793db27c87f8b214, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 521680310}
-    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: b0da0829f39d7b14793db27c87f8b214, type: 3}
-      insertIndex: -1
       addedObject: {fileID: 521680309}
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: b0da0829f39d7b14793db27c87f8b214, type: 3}
       insertIndex: -1
       addedObject: {fileID: 521680314}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: b0da0829f39d7b14793db27c87f8b214, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 521680310}
   m_SourcePrefab: {fileID: 100100000, guid: b0da0829f39d7b14793db27c87f8b214, type: 3}
 --- !u!1 &99030146 stripped
 GameObject:
@@ -1537,6 +1539,7 @@ MonoBehaviour:
   productName: Cooler
   unitPrice: 58
   discountPercent: 0
+  minigameScene: 
 --- !u!1 &105456892 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 919132149155446097, guid: 8f8bb4c045e41c449b320baa6937327a, type: 3}
@@ -1888,6 +1891,7 @@ MonoBehaviour:
   productName: Cooler
   unitPrice: 58
   discountPercent: 0
+  minigameScene: 
 --- !u!1 &138889575 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 919132149155446097, guid: ffbad57ff27fb3f4898e19393eb55d39, type: 3}
@@ -2096,6 +2100,7 @@ MonoBehaviour:
   productName: Cooler
   unitPrice: 58
   discountPercent: 0
+  minigameScene: 
 --- !u!1 &142683443
 GameObject:
   m_ObjectHideFlags: 0
@@ -2541,6 +2546,7 @@ MonoBehaviour:
   productName: Impresora
   unitPrice: 1188
   discountPercent: 0
+  minigameScene: 
 --- !u!1 &278166889 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 919132149155446097, guid: a76de75563761804d858f480d7a31d87, type: 3}
@@ -2768,13 +2774,13 @@ PrefabInstance:
       addedObject: {fileID: 827784806}
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: b0da0829f39d7b14793db27c87f8b214, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 827784805}
-    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: b0da0829f39d7b14793db27c87f8b214, type: 3}
-      insertIndex: -1
       addedObject: {fileID: 827784804}
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: b0da0829f39d7b14793db27c87f8b214, type: 3}
       insertIndex: -1
       addedObject: {fileID: 827784809}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: b0da0829f39d7b14793db27c87f8b214, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 827784805}
   m_SourcePrefab: {fileID: 100100000, guid: b0da0829f39d7b14793db27c87f8b214, type: 3}
 --- !u!4 &370543169 stripped
 Transform:
@@ -3064,6 +3070,7 @@ MonoBehaviour:
   productName: Impresora
   unitPrice: 1188
   discountPercent: 0
+  minigameScene: 
 --- !u!1 &410087039
 GameObject:
   m_ObjectHideFlags: 0
@@ -4253,6 +4260,7 @@ MonoBehaviour:
   productName: Teclado
   unitPrice: 30
   discountPercent: 0
+  minigameScene: 
 --- !u!1001 &468606414
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -4367,10 +4375,10 @@ PrefabInstance:
       addedObject: {fileID: 688026655}
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: b0da0829f39d7b14793db27c87f8b214, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 688026649}
+      addedObject: {fileID: 688026650}
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: b0da0829f39d7b14793db27c87f8b214, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 688026650}
+      addedObject: {fileID: 688026649}
   m_SourcePrefab: {fileID: 100100000, guid: b0da0829f39d7b14793db27c87f8b214, type: 3}
 --- !u!1 &472305404 stripped
 GameObject:
@@ -4943,6 +4951,7 @@ MonoBehaviour:
   productName: Mouse
   unitPrice: 50
   discountPercent: 15
+  minigameScene: MainMenu
 --- !u!1 &569518044
 GameObject:
   m_ObjectHideFlags: 0
@@ -5257,6 +5266,7 @@ MonoBehaviour:
   productName: Cooler
   unitPrice: 58
   discountPercent: 0
+  minigameScene: 
 --- !u!1001 &626107019
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -5683,6 +5693,7 @@ MonoBehaviour:
   productName: Mouse
   unitPrice: 50
   discountPercent: 15
+  minigameScene: MainMenu
 --- !u!1 &703515134 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 919132149155446097, guid: f668b48629007d646b7a8d11a686eb4f, type: 3}
@@ -5891,6 +5902,7 @@ MonoBehaviour:
   productName: Impresora
   unitPrice: 1188
   discountPercent: 0
+  minigameScene: 
 --- !u!1001 &713920662
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -6387,6 +6399,7 @@ MonoBehaviour:
   productName: Impresora
   unitPrice: 1188
   discountPercent: 0
+  minigameScene: 
 --- !u!1 &827784802 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 919132149155446097, guid: b0da0829f39d7b14793db27c87f8b214, type: 3}
@@ -6595,6 +6608,7 @@ MonoBehaviour:
   productName: Mouse
   unitPrice: 50
   discountPercent: 15
+  minigameScene: MainMenu
 --- !u!1001 &828128906
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -7872,6 +7886,7 @@ MonoBehaviour:
   productName: Teclado
   unitPrice: 30
   discountPercent: 0
+  minigameScene: 
 --- !u!1 &993028139
 GameObject:
   m_ObjectHideFlags: 0
@@ -9043,6 +9058,7 @@ MonoBehaviour:
   productName: Mouse
   unitPrice: 50
   discountPercent: 15
+  minigameScene: MainMenu
 --- !u!1001 &1282380484
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -9589,6 +9605,7 @@ MonoBehaviour:
   productName: Monitor
   unitPrice: 348
   discountPercent: 10
+  minigameScene: WinScene
 --- !u!1 &1448079728
 GameObject:
   m_ObjectHideFlags: 0
@@ -9988,6 +10005,7 @@ MonoBehaviour:
   productName: Monitor
   unitPrice: 348
   discountPercent: 10
+  minigameScene: WinScene
 --- !u!1 &1463430831 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 919132149155446097, guid: ffbad57ff27fb3f4898e19393eb55d39, type: 3}
@@ -10196,6 +10214,7 @@ MonoBehaviour:
   productName: Cooler
   unitPrice: 58
   discountPercent: 0
+  minigameScene: 
 --- !u!1 &1471702977
 GameObject:
   m_ObjectHideFlags: 0
@@ -10968,6 +10987,7 @@ MonoBehaviour:
   productName: Monitor
   unitPrice: 348
   discountPercent: 10
+  minigameScene: WinScene
 --- !u!1001 &1575092402
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -11273,10 +11293,10 @@ PrefabInstance:
       addedObject: {fileID: 1250055001}
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: b0da0829f39d7b14793db27c87f8b214, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 1250055000}
+      addedObject: {fileID: 1250055006}
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: b0da0829f39d7b14793db27c87f8b214, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 1250055006}
+      addedObject: {fileID: 1250055000}
   m_SourcePrefab: {fileID: 100100000, guid: b0da0829f39d7b14793db27c87f8b214, type: 3}
 --- !u!1 &1619405411 stripped
 GameObject:
@@ -11486,6 +11506,7 @@ MonoBehaviour:
   productName: Cooler
   unitPrice: 58
   discountPercent: 0
+  minigameScene: 
 --- !u!1001 &1643705103
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -12438,9 +12459,9 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 688026654}
-  - {fileID: 1250055005}
   - {fileID: 521680308}
   - {fileID: 827784803}
+  - {fileID: 1250055005}
   - {fileID: 127543243}
   - {fileID: 1619405417}
   - {fileID: 138889576}
@@ -12889,6 +12910,7 @@ MonoBehaviour:
   productName: Impresora
   unitPrice: 1188
   discountPercent: 0
+  minigameScene: 
 --- !u!1001 &1891999983
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -13282,6 +13304,7 @@ MonoBehaviour:
   productName: Impresora
   unitPrice: 1188
   discountPercent: 0
+  minigameScene: 
 --- !u!1001 &2066015314
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -14093,6 +14116,7 @@ MonoBehaviour:
   productName: Teclado
   unitPrice: 30
   discountPercent: 0
+  minigameScene: 
 --- !u!1 &2144778832
 GameObject:
   m_ObjectHideFlags: 0

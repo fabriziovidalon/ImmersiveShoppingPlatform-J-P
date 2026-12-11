@@ -40,7 +40,11 @@ public class CartTracker : MonoBehaviour
             return;
         }
 
-        ShoppingData.Add(product.ProductName, product.UnitPrice, product.DiscountPercent);
+        if (product.DiscountPercent > 0f && string.IsNullOrEmpty(product.MinigameScene))
+            Debug.LogWarning("CartTracker: '" + product.ProductName + "' tiene descuento pero no tiene " +
+                             "escena de minijuego; no se ofrecerá ese descuento.", product);
+
+        ShoppingData.Add(product.ProductName, product.UnitPrice, product.DiscountPercent, product.MinigameScene);
         UpdateHud();
     }
 

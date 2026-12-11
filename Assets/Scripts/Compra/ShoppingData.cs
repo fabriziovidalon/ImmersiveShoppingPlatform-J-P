@@ -7,12 +7,17 @@ public class CartLine
     public string name;
     public float unitPrice;
     public float discountPercent;   // descuento que se obtiene si se gana el minijuego
+    public string minigameScene;    // minijuego propio de este producto
     public int quantity;
-    public bool discountApplied;
+
+    public bool played;             // ya se jugó el minijuego de este producto
+    public bool discountApplied;    // se ganó el descuento
 
     public float Subtotal => unitPrice * quantity;
     public float DiscountAmount => discountApplied ? Subtotal * discountPercent / 100f : 0f;
     public float Total => Subtotal - DiscountAmount;
+
+    public bool IsPending => !played && discountPercent > 0f && !string.IsNullOrEmpty(minigameScene);
 }
 
 public static class ShoppingData
@@ -20,21 +25,23 @@ public static class ShoppingData
     public static string Currency = "$";
 
     public static readonly List<CartLine> Lines = new();
+    public static CartLine OfferedLine { get; private set; }
 
-    public static bool MinigamePlayed { get; private set; }
-    public static bool MinigameWon { get; private set; }
-    public static CartLine OfferedLine { get; private set; }   // producto cuyo descuento se juega
+    // Resultado del último minijuego, para que el cajero lo comente al volver.
+    public static CartLine LastResultLine { get; private set; }
+    public static bool LastResultWon { get; private set; }
+    public static bool HasLastResult => LastResultLine != null;
 
-    // Escritura
     public static void Clear()
     {
         Lines.Clear();
-        MinigamePlayed = false;
-        MinigameWon = false;
         OfferedLine = null;
+        LastResultLine = null;
+        LastResultWon = false;
     }
 
-    public static void Add(string name, float unitPrice, float discountPercent)
+    // Agrega un producto. Los productos con el mismo nombre se agrupan en una sola línea.
+    public static void Add(string name, float unitPrice, float discountPercent, string minigameScene = "")
     {
         foreach (var l in Lines)
         {
@@ -49,21 +56,31 @@ public static class ShoppingData
             name = name,
             unitPrice = unitPrice,
             discountPercent = discountPercent,
+            minigameScene = minigameScene,
             quantity = 1
         });
     }
 
     public static void OfferDiscount(CartLine line) => OfferedLine = line;
 
-    public static void SetMinigameResult(bool won)
+    public static void ClearLastResult()
     {
-        if (MinigamePlayed) return;
-        MinigamePlayed = true;
-        MinigameWon = won;
-        if (won && OfferedLine != null) OfferedLine.discountApplied = true;
+        LastResultLine = null;
+        LastResultWon = false;
     }
 
-    // Lectura
+    public static void SetMinigameResult(bool won)
+    {
+        if (OfferedLine == null) return;   // no hay minijuego en curso.
+
+        OfferedLine.played = true;
+        OfferedLine.discountApplied = won;
+
+        LastResultLine = OfferedLine;
+        LastResultWon = won;
+        OfferedLine = null;
+    }
+
     public static int TotalItems
     {
         get { int n = 0; foreach (var l in Lines) n += l.quantity; return n; }
@@ -81,13 +98,12 @@ public static class ShoppingData
 
     public static float Total => Subtotal - TotalDiscount;
 
-    public static CartLine FindDiscountCandidate()
+    // El siguiente producto con descuento pendiente de jugar (en el orden en que se agregaron).
+    public static CartLine FindNextPending()
     {
-        CartLine best = null;
         foreach (var l in Lines)
-            if (l.discountPercent > 0f && (best == null || l.discountPercent > best.discountPercent))
-                best = l;
-        return best;
+            if (l.IsPending) return l;
+        return null;
     }
 
     public static string Money(float value) =>
