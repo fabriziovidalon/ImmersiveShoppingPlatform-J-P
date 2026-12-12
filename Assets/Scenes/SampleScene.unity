@@ -4952,6 +4952,37 @@ MonoBehaviour:
   unitPrice: 50
   discountPercent: 15
   minigameScene: MainMenu
+--- !u!1 &548715257
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 548715258}
+  m_Layer: 0
+  m_Name: Handle
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &548715258
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 548715257}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0.065, y: 0.317, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1775604696}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &569518044
 GameObject:
   m_ObjectHideFlags: 0
@@ -4981,8 +5012,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4cd32d38e7c391241aa06f0942252e92, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CashierZone
-  cart: {fileID: 0}
-  zoneSize: {x: 2.14, y: 2.52, z: 2}
+  cart: {fileID: 1547445129}
+  zoneSize: {x: 2.52, y: 2.52, z: 2.54}
+  parkPoint: {fileID: 1547445129}
+  interactDistance: 5
   indicator: {fileID: 907258039}
   idleColor: {r: 1, g: 0.3, b: 0.3, a: 1}
   activeColor: {r: 0.2, g: 1, b: 0.3, a: 1}
@@ -5003,61 +5036,9 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 907258042}
+  - {fileID: 1547445129}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!1 &602691023
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 602691024}
-  - component: {fileID: 602691025}
-  m_Layer: 0
-  m_Name: Handle
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &602691024
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 602691023}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 1775604696}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!65 &602691025
-BoxCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 602691023}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 1
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 3
-  m_Size: {x: 0.059719138, y: 0.07010278, z: 0.010968907}
-  m_Center: {x: 0.09570229, y: 0.26001996, z: 0.00008016627}
 --- !u!1 &610072738 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 919132149155446097, guid: ffbad57ff27fb3f4898e19393eb55d39, type: 3}
@@ -10779,6 +10760,37 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 0.6239798, y: 0.034713265, z: 0.7321286}
   m_Center: {x: 0.22142854, y: 0.41502523, z: -0.17989479}
+--- !u!1 &1547445128
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1547445129}
+  m_Layer: 0
+  m_Name: ParkPoint
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1547445129
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1547445128}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: -1, z: 0, w: 0}
+  m_LocalPosition: {x: 0, y: 0, z: 0.225}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 569518046}
+  m_LocalEulerAnglesHint: {x: 0, y: -180, z: 0}
 --- !u!1 &1566057133 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 100000, guid: 6a2f98c1e8df30f42a76d8837aba3a40, type: 3}
@@ -12040,7 +12052,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1775604696}
-  - component: {fileID: 1775604698}
+  - component: {fileID: 1775604700}
   - component: {fileID: 1775604695}
   - component: {fileID: 1775604694}
   - component: {fileID: 1775604693}
@@ -12219,8 +12231,8 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 1805170565}
-  - {fileID: 602691024}
   - {fileID: 1037121129}
+  - {fileID: 548715258}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!54 &1775604697
@@ -12250,31 +12262,6 @@ Rigidbody:
   m_Interpolate: 0
   m_Constraints: 0
   m_CollisionDetection: 1
---- !u!114 &1775604698
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1775604692}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 46f5dee3c08630f4cb965c37d051ac69, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::CartController
-  player: {fileID: 2090144937}
-  cam: {fileID: 1471702981}
-  handle: {fileID: 602691024}
-  handleReach: 3
-  gripDistance: 0.7
-  maxSpeed: 3
-  acceleration: 8
-  followGain: 5
-  turnSpeed: 6
-  blockByObstacles: 1
-  obstacleMask:
-    serializedVersion: 2
-    m_Bits: 4294967295
 --- !u!64 &1775604699
 MeshCollider:
   m_ObjectHideFlags: 0
@@ -12297,6 +12284,36 @@ MeshCollider:
   m_Convex: 0
   m_CookingOptions: 30
   m_Mesh: {fileID: 0}
+--- !u!114 &1775604700
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1775604692}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b3c97a5a21b75ab499b473730cb925c0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CartFollower
+  player: {fileID: 2090144937}
+  handle: {fileID: 548715258}
+  invertFront: 0
+  followDistance: 1.4
+  tolerance: 0.6
+  minDistance: 1.4
+  maxSpeed: 5.5
+  acceleration: 12
+  turnSpeed: 6
+  cashierZone: {fileID: 569518045}
+  parkWhenPlayerWithin: 4
+  leaveWhenPlayerFartherThan: 4
+  parkSpeed: 2.5
+  blockByObstacles: 1
+  obstacleMask:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  stuckTime: 0.8
 --- !u!4 &1805170565 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 8fb5332267db5e34f96841e7086e56cd, type: 3}
