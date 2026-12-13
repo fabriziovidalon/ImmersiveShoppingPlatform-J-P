@@ -25,6 +25,7 @@ public static class ShoppingData
     public static string Currency = "$";
 
     public static readonly List<CartLine> Lines = new();
+
     public static CartLine OfferedLine { get; private set; }
 
     // Resultado del último minijuego, para que el cajero lo comente al volver.
@@ -69,9 +70,10 @@ public static class ShoppingData
         LastResultWon = false;
     }
 
+    // Guarda el resultado del minijuego en curso. Si se ganó, aplica el descuento de ese producto.
     public static void SetMinigameResult(bool won)
     {
-        if (OfferedLine == null) return;   // no hay minijuego en curso.
+        if (OfferedLine == null) return;   // no hay minijuego en curso (evita contar dos veces)
 
         OfferedLine.played = true;
         OfferedLine.discountApplied = won;
@@ -117,7 +119,7 @@ public static class ShoppingData
             sb.Append(l.quantity).Append(" x ").Append(l.name)
               .Append("  -  ").Append(Money(l.Subtotal));
             if (l.discountApplied)
-                sb.Append("  (-").Append(l.discountPercent.ToString("0.##", CultureInfo.InvariantCulture))
+                sb.Append("\n(-").Append(l.discountPercent.ToString("0.##", CultureInfo.InvariantCulture))
                   .Append("% = ").Append(Money(l.Total)).Append(')');
             sb.Append('\n');
         }
