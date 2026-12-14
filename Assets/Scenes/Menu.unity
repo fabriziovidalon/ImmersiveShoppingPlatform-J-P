@@ -1027,7 +1027,13 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::AudioManager
   audioSource: {fileID: 665412068}
-  musicaGeneral: {fileID: 8300000, guid: a7b67c5964ae8c14ab986bc51cf7a4a1, type: 3}
+  musicaGeneral: {fileID: 8300000, guid: 28a646868e8ee5641bac8c3d73fbde4b, type: 3}
+  escenasConMusica:
+  - Menu
+  - SampleScene
+  - Caja
+  continuarDondeSeQuedo: 1
+  duracionFade: 0.4
 --- !u!4 &665412070
 Transform:
   m_ObjectHideFlags: 0

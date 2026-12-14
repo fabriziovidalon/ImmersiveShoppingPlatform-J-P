@@ -587,7 +587,7 @@ MonoBehaviour:
   productName: Monitor
   unitPrice: 348
   discountPercent: 10
-  minigameScene: WinScene
+  minigameScene: MainMenuSceneMN2
 --- !u!1 &45667777 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 919132149155446097, guid: f949dccd0a58f134496fab83bc6b8a42, type: 3}
@@ -9565,7 +9565,7 @@ MonoBehaviour:
   productName: Monitor
   unitPrice: 348
   discountPercent: 10
-  minigameScene: WinScene
+  minigameScene: MainMenuSceneMN2
 --- !u!1 &1448079728
 GameObject:
   m_ObjectHideFlags: 0
@@ -9965,7 +9965,7 @@ MonoBehaviour:
   productName: Monitor
   unitPrice: 348
   discountPercent: 10
-  minigameScene: WinScene
+  minigameScene: MainMenuSceneMN2
 --- !u!1 &1463430831 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 919132149155446097, guid: ffbad57ff27fb3f4898e19393eb55d39, type: 3}
@@ -10978,7 +10978,7 @@ MonoBehaviour:
   productName: Monitor
   unitPrice: 348
   discountPercent: 10
-  minigameScene: WinScene
+  minigameScene: MainMenuSceneMN2
 --- !u!1001 &1575092402
 PrefabInstance:
   m_ObjectHideFlags: 0
