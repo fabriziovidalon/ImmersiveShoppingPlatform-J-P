@@ -8,7 +8,7 @@ ModelImporter:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
       name: Brushed used metal silver
-    second: {fileID: -1880488188248130637, guid: 6b3ae2c884c4dbd43b0939efe98c4ca3, type: 3}
+    second: {fileID: 880774007180850119, guid: 9881e43cea056ed45bb86ad089968fad, type: 3}
   - first:
       type: UnityEngine:Texture2D
       assembly: UnityEngine.CoreModule

@@ -26,6 +26,18 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Scenes/Minijuego/WinScene.unity
     guid: b2da7bd1ff168774c86673ea916a1e19
+  - enabled: 1
+    path: Assets/Scenes/MinijuegoMN2/GameOverSceneMN2.unity
+    guid: e4717dea05f745c4aa891c5e7d8256fb
+  - enabled: 1
+    path: Assets/Scenes/MinijuegoMN2/MainMenuSceneMN2.unity
+    guid: 3f277cac09a628e4e8a0ced78da38433
+  - enabled: 1
+    path: Assets/Scenes/MinijuegoMN2/MinijuegoSceneMN2.unity
+    guid: aad9b8c75e62ee94580c9ab8285c2c3b
+  - enabled: 1
+    path: Assets/Scenes/MinijuegoMN2/WinSceneMN2.unity
+    guid: e9b5acbcb8225374e879130394cccca8
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 052faaac586de48259a63d0c4782560b, type: 3}
   m_UseUCBPForAssetBundles: 0
