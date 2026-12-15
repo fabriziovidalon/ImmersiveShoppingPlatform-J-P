@@ -909,7 +909,6 @@ GameObject:
   m_Component:
   - component: {fileID: 665412070}
   - component: {fileID: 665412069}
-  - component: {fileID: 665412068}
   m_Layer: 0
   m_Name: AudioGeneral
   m_TagString: Untagged
@@ -917,103 +916,6 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!82 &665412068
-AudioSource:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 665412067}
-  m_Enabled: 1
-  serializedVersion: 4
-  OutputAudioMixerGroup: {fileID: 0}
-  m_audioClip: {fileID: 0}
-  m_Resource: {fileID: 0}
-  m_PlayOnAwake: 1
-  m_Volume: 0.5
-  m_Pitch: 1
-  Loop: 0
-  Mute: 0
-  Spatialize: 0
-  SpatializePostEffects: 0
-  Priority: 128
-  DopplerLevel: 1
-  MinDistance: 1
-  MaxDistance: 500
-  Pan2D: 0
-  rolloffMode: 0
-  BypassEffects: 0
-  BypassListenerEffects: 0
-  BypassReverbZones: 0
-  rolloffCustomCurve:
-    serializedVersion: 2
-    m_Curve:
-    - serializedVersion: 3
-      time: 0
-      value: 1
-      inSlope: 0
-      outSlope: 0
-      tangentMode: 0
-      weightedMode: 0
-      inWeight: 0.33333334
-      outWeight: 0.33333334
-    - serializedVersion: 3
-      time: 1
-      value: 0
-      inSlope: 0
-      outSlope: 0
-      tangentMode: 0
-      weightedMode: 0
-      inWeight: 0.33333334
-      outWeight: 0.33333334
-    m_PreInfinity: 2
-    m_PostInfinity: 2
-    m_RotationOrder: 4
-  panLevelCustomCurve:
-    serializedVersion: 2
-    m_Curve:
-    - serializedVersion: 3
-      time: 0
-      value: 0
-      inSlope: 0
-      outSlope: 0
-      tangentMode: 0
-      weightedMode: 0
-      inWeight: 0.33333334
-      outWeight: 0.33333334
-    m_PreInfinity: 2
-    m_PostInfinity: 2
-    m_RotationOrder: 4
-  spreadCustomCurve:
-    serializedVersion: 2
-    m_Curve:
-    - serializedVersion: 3
-      time: 0
-      value: 0
-      inSlope: 0
-      outSlope: 0
-      tangentMode: 0
-      weightedMode: 0
-      inWeight: 0.33333334
-      outWeight: 0.33333334
-    m_PreInfinity: 2
-    m_PostInfinity: 2
-    m_RotationOrder: 4
-  reverbZoneMixCustomCurve:
-    serializedVersion: 2
-    m_Curve:
-    - serializedVersion: 3
-      time: 0
-      value: 1
-      inSlope: 0
-      outSlope: 0
-      tangentMode: 0
-      weightedMode: 0
-      inWeight: 0.33333334
-      outWeight: 0.33333334
-    m_PreInfinity: 2
-    m_PostInfinity: 2
-    m_RotationOrder: 4
 --- !u!114 &665412069
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1026,14 +928,36 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c39050b23a287c448a44f76692c42b2f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::AudioManager
-  audioSource: {fileID: 665412068}
-  musicaGeneral: {fileID: 8300000, guid: 28a646868e8ee5641bac8c3d73fbde4b, type: 3}
-  escenasConMusica:
-  - Menu
-  - SampleScene
-  - Caja
-  continuarDondeSeQuedo: 1
-  duracionFade: 0.4
+  pistas:
+  - nombre: General
+    clip: {fileID: 8300000, guid: 77a0caf8f2fbb2a40af597948f6af58f, type: 3}
+    volumen: 1
+    escenas:
+    - Menu
+    - SampleScene
+    - Caja
+    continuarDondeSeQuedo: 1
+  - nombre: Minijuego 1
+    clip: {fileID: 8300000, guid: 35a6f29b09f97614da1ec2bd3c1f0eaf, type: 3}
+    volumen: 1
+    escenas:
+    - MainMenu
+    - Level1
+    - GameOverScene
+    - WinScene
+    continuarDondeSeQuedo: 1
+  - nombre: Minijuego 2
+    clip: {fileID: 8300000, guid: 9b07096362d8e294ba96980540c2e9cb, type: 3}
+    volumen: 1
+    escenas:
+    - MainMenuSceneMN2
+    - MinijuegoSceneMN2
+    - GameOverSceneMN2
+    - WinSceneMN2
+    continuarDondeSeQuedo: 1
+  volumenGeneral: 1
+  duracionFade: 1
+  mostrarLogs: 1
 --- !u!4 &665412070
 Transform:
   m_ObjectHideFlags: 0
