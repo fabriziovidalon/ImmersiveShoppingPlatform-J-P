@@ -1,19 +1,9 @@
 fileFormatVersion: 2
-guid: 9d9d22f1aab3e1c45984324f8a6c3a25
+guid: d75a8a689f50c2c46bb99f115112418b
 ModelImporter:
   serializedVersion: 24200
   internalIDToNameTable: []
-  externalObjects:
-  - first:
-      type: UnityEngine:Texture2D
-      assembly: UnityEngine.CoreModule
-      name: images
-    second: {fileID: 2800000, guid: a6fe4ae5a249a7c49b076a4bf83f82d0, type: 3}
-  - first:
-      type: UnityEngine:Texture2D
-      assembly: UnityEngine.CoreModule
-      name: textura vizor
-    second: {fileID: 2800000, guid: 492836cd4fa22904abbbe41b59458e79, type: 3}
+  externalObjects: {}
   materials:
     materialImportMode: 2
     materialName: 0
